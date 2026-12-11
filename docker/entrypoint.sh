@@ -8,6 +8,9 @@ export PORT="${PORT:-10000}"
 if [ -z "$APP_URL" ] && [ -n "$RENDER_EXTERNAL_URL" ]; then
     export APP_URL="$RENDER_EXTERNAL_URL"
 fi
+if [ -z "$APP_URL" ] && [ -n "$RAILWAY_PUBLIC_DOMAIN" ]; then
+    export APP_URL="https://$RAILWAY_PUBLIC_DOMAIN"
+fi
 if [ -z "$APP_URL" ] && [ -n "$SPACE_HOST" ]; then
     # Hugging Face Spaces
     export APP_URL="https://$SPACE_HOST"
