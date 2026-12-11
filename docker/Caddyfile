@@ -1,0 +1,13 @@
+# Local HTTPS for the Docker stack.
+# `tls internal` = Caddy's own local CA (trust it once, see README).
+{
+	# Don't try to install the CA inside the container; we trust it on the host.
+	skip_install_trust
+}
+
+ajaia.test, ajaia.localhost {
+	tls internal
+	reverse_proxy app:10000
+}
+
+# Plain http:// redirects to https:// automatically.

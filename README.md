@@ -62,12 +62,26 @@ Then open the site:
 ### Option B — Docker (no PHP/Node needed)
 
 ```bash
-docker compose up --build
-# open http://ajaia.localhost  — log in as alice@ajaia.test / password
-# (port 80 busy, e.g. Herd running? prefix with: APP_PORT=8080 APP_URL=http://ajaia.localhost:8080)
+docker compose up -d --build
+# open https://ajaia.test  — log in as alice@ajaia.test / password
 ```
 
-This starts the app plus MySQL 8.4. Migrations and seeding run automatically on boot.
+This starts three containers:
+- the app
+- MySQL 8.4
+- a **Caddy** proxy that serves HTTPS on ports 80 and 443
+
+Migrations and seeding run automatically on boot.
+
+One-time setup:
+- **Hostname:** add `127.0.0.1 ajaia.test` to your hosts file. `https://ajaia.localhost` works without this step.
+- **Trust the local HTTPS certificate:** Caddy creates its own local certificate authority. Export it and trust it once for your user:
+  ```powershell
+  docker compose cp proxy:/data/caddy/pki/authorities/local/root.crt caddy-root.crt
+  Import-Certificate -FilePath caddy-root.crt -CertStoreLocation Cert:\CurrentUser\Root
+  ```
+  On macOS, use `sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain caddy-root.crt`.
+- **Ports 80 and 443** must be free, so stop Laravel Herd (or any other local web server) first.
 
 ### Tests
 
