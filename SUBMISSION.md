@@ -43,4 +43,4 @@
 1. Version history with restore
 2. Export to Markdown/PDF
 3. "Who's viewing" presence indicator
-4. Playwright E2E suite in CI, and the Laravel 13 upgrade
+4. Playwright E2E suite in CI

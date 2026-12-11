@@ -73,4 +73,3 @@ Ownership is a column, not a share row, so "owned vs shared" is a trivial and un
 2. **Export to Markdown/PDF** from the stored HTML.
 3. **Presence indicator:** "Bob is viewing" via polling or Laravel Reverb, as a cheap step towards real-time.
 4. Browser E2E test suite (Playwright) in CI. The flows were verified with Playwright manually this time.
-5. Upgrade to Laravel 13.
