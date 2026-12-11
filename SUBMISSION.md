@@ -1,10 +1,12 @@
 # Submission — Ajaia Docs
 
-**Live app:** _TODO: Render URL_
+**Live app:** https://brake-normal-funny-hit.trycloudflare.com
 **Walkthrough video:** see [`VIDEO_URL.txt`](VIDEO_URL.txt)
 **Demo logins:** `alice@ajaia.test`, `bob@ajaia.test`, `carol@ajaia.test`. The password for all three is `password`.
 
-> The free Render instance sleeps when idle. The first load can take ~30–60 s.
+> **How it's hosted:** the production Docker image (`docker compose`: app + MySQL 8.4) runs on my machine and is published through a free **Cloudflare quick tunnel**. Every free cloud host I tried needed a payment card (Render, Hugging Face Docker Spaces), had an expired trial (Railway), or only gave a 60-minute URL (Back4App).
+> - If the link doesn't load, the machine is off or the tunnel restarted, which gives it a new URL. Message me and I'll send the current one.
+> - You can run the same stack yourself in one command: `docker compose up -d --build` (see README → Docker).
 
 ## What's included
 
@@ -18,12 +20,12 @@
 | Screenshots | [`docs/screenshots/`](docs/screenshots) |
 | Sample files to try import | [`docs/sample-files/`](docs/sample-files) (`.md`, `.txt`) |
 | Automated tests | `tests/Feature/DocumentAccessTest.php`, `tests/Feature/DocumentImportTest.php` (run `php artisan test`) |
-| Deployment config | `Dockerfile`, `docker/entrypoint.sh`, `render.yaml`, `docker-compose.yml` |
+| Deployment config | `Dockerfile`, `docker/entrypoint.sh`, `docker-compose.yml` (incl. the `tunnel` profile), `render.yaml` (Render Blueprint, unused: Render requires a card) |
 | CI pipeline | `.github/workflows/ci.yml`: tests, type-check, build, then Docker image build plus a Postgres smoke test |
 
 > **Note on CI:** GitHub Actions runs on this repo currently show as failed. The jobs were **never started** because of a billing lock on my GitHub account, so this is not a code failure. In the meantime, I ran the same checks locally:
 > - `php artisan test` passes (44 tests).
-> - The production Docker image builds and passes a smoke test (login, autosave, conflict detection, import, permissions) against MySQL (`docker compose`) and against Postgres configured the way Render runs it.
+> - The production Docker image builds and passes a smoke test (login, autosave, conflict detection, import, permissions) against MySQL (`docker compose`) and against Postgres (Neon), as root and as a non-root user.
 
 ## Status
 

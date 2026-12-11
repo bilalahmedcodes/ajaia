@@ -95,15 +95,22 @@ The tests use in-memory SQLite, so they need no database setup. The key suites:
 
 ---
 
-## Deployment (Render, free tier)
+## Deployment
 
-The repo includes a **Render Blueprint** ([`render.yaml`](render.yaml)) that provisions everything:
+**Live demo (current):** Docker Compose on my machine, published with a free **Cloudflare quick tunnel**. No account is needed.
 
-1. Push this repo to GitHub.
-2. Render dashboard → **New → Blueprint** → select the repo → **Apply**.
+```bash
+docker compose --profile tunnel up -d --build
+docker compose logs tunnel | grep trycloudflare.com   # prints the public https URL
+```
 
-Render builds the [`Dockerfile`](Dockerfile) and creates a free Postgres database. It wires `DB_URL`, generates `APP_KEY` and uses Render's public URL. On every boot, [`docker/entrypoint.sh`](docker/entrypoint.sh) runs migrations and the idempotent demo seeder.
+- The tunnel URL changes whenever the `tunnel` container restarts.
+- Laravel trusts the proxy headers, so links, redirects and secure cookies all use the public `https` URL.
 
-> The free web service sleeps after ~15 minutes idle. The first request after that takes ~30–60 s to wake up.
+**Any Docker host:** the [`Dockerfile`](Dockerfile) is host-agnostic.
+- It needs only two env vars: `APP_KEY` and `DB_URL` (Postgres or MySQL).
+- It listens on `$PORT` (default `10000`) and runs as root or non-root.
+- On every boot, [`docker/entrypoint.sh`](docker/entrypoint.sh) runs migrations and the idempotent demo seeder.
+- [`render.yaml`](render.yaml) is a ready Render Blueprint (app + free Postgres). I didn't use it because Render asks for a payment card.
 
 See [`ARCHITECTURE.md`](ARCHITECTURE.md) for design decisions and [`AI_WORKFLOW.md`](AI_WORKFLOW.md) for how AI was used.

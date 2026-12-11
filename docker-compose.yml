@@ -43,6 +43,18 @@ services:
       db:
         condition: service_healthy
 
+  # Optional public URL via a free Cloudflare quick tunnel (no account needed):
+  #   docker compose --profile tunnel up -d
+  #   docker compose logs tunnel | grep trycloudflare.com
+  # The URL changes whenever this container restarts.
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate --url http://app:10000
+    profiles: ["tunnel"]
+    restart: unless-stopped
+    depends_on:
+      - app
+
   db:
     image: mysql:8.4
     environment:
