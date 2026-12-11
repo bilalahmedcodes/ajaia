@@ -12,6 +12,17 @@
 
 ## What's included
 
+**In the Google Drive folder:**
+- `Ajaia_source.zip`: the full source code, including `docs/screenshots/` and `docs/sample-files/`
+- `README.md`: local setup and run instructions
+- `ARCHITECTURE.md`: architecture note
+- `AI_WORKFLOW.md`: AI workflow note
+- `SUBMISSION.md`: this file
+- `VIDEO_URL.txt`: the walkthrough video URL
+- `Ajaia_walkthrough.mp4`: the walkthrough video (3 min)
+
+**Inside the source code:**
+
 | Item | Location |
 |---|---|
 | Source code | this folder (Laravel app: `app/`, `resources/js/`, `routes/`, `database/`, `tests/`) |
