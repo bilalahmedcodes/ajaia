@@ -46,9 +46,14 @@ class DatabaseSeeder extends Seeder
 
     private function doc(User $owner, string $title, string $html): Document
     {
-        $doc = Document::firstOrNew(['owner_id' => $owner->id, 'title' => $title]);
+        // Never overwrite a demo doc reviewers have already edited (seed runs on every deploy).
+        $existing = Document::where('owner_id', $owner->id)->where('title', $title)->first();
+        if ($existing) {
+            return $existing;
+        }
+
+        $doc = new Document(['title' => $title, 'content' => preg_replace('/>\s+</', '><', trim($html))]);
         $doc->owner()->associate($owner);
-        $doc->content = preg_replace('/>\s+</', '><', trim($html));
         $doc->save();
 
         return $doc;
