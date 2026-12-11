@@ -20,15 +20,16 @@ FROM php:8.5-apache
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libzip-dev libpq-dev unzip \
-    && docker-php-ext-install pdo_mysql pdo_pgsql zip opcache \
+    && docker-php-ext-install pdo_mysql pdo_pgsql zip \
     && a2enmod rewrite headers \
+    && echo "ServerName localhost" > /etc/apache2/conf-available/servername.conf && a2enconf servername \
     && rm -rf /var/lib/apt/lists/*
 
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf \
     && sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf \
     && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
-    && printf "upload_max_filesize=4M\npost_max_size=8M\nexpose_php=Off\n" > "$PHP_INI_DIR/conf.d/app.ini"
+    && printf "upload_max_filesize=4M\npost_max_size=8M\nexpose_php=Off\nopcache.enable=1\nopcache.validate_timestamps=0\n" > "$PHP_INI_DIR/conf.d/app.ini"
 
 WORKDIR /var/www/html
 COPY --chown=www-data:www-data . .

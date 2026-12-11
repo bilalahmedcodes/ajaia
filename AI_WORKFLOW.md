@@ -29,6 +29,7 @@
 
 - **Spurious autosave on page load.** Browser testing showed that just *opening* a document sent a save request. Tiptap's `setEditable()` emits an `update` event. For viewers the save hit a 403, and for owners it bumped the version, which would cause false "someone else changed this" conflicts for collaborators. I fixed it by passing `emitUpdate=false` and only treating `transaction.docChanged` as an edit. I then re-verified: opening sends 0 saves, one edit sends 1, and a viewer sends 0.
 - **Text import kept raw newlines** next to `<br>`. A failing test caught it.
+- **Docker build broke on PHP 8.5.** OPcache is built into PHP 8.5, so `docker-php-ext-install opcache` fails. I caught it by building the image locally before deploying, removed it, and enabled OPcache via ini. I then verified the image against MySQL (compose) and against Postgres with a Render-style random `APP_KEY`.
 - **PHP 8.5 deprecation** in the stock `config/database.php` (`PDO::MYSQL_ATTR_SSL_CA`). Fixed so both 8.4 and 8.5 work.
 
 ## How I verified correctness, UX and reliability
