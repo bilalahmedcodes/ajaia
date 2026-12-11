@@ -13,6 +13,7 @@
 - **The `.docx` importer:** reading WordprocessingML (`w:pStyle`, `w:numPr`, `numbering.xml`) is fiddly, and AI produced a working first draft plus a test that builds a real `.docx` in memory.
 - **Test coverage:** a data-provider access matrix (owner/editor/viewer/stranger × view/edit/share/delete) that would have been tedious to write by hand.
 - **Deployment plumbing:** Dockerfile, entrypoint (port binding, key normalisation, DB retry) and a Render Blueprint.
+- **The walkthrough video:** recorded by an AI-written Playwright script. The script drives a real browser through the live deployment (create, format, autosave, reload, share, import, viewer read-only, 403) and adds on-screen captions. Every step in it is a real interaction with the deployed app, nothing is mocked. I checked the recording frame by frame before submitting.
 
 ## What I changed or rejected
 
