@@ -7,7 +7,7 @@ COPY . .
 RUN composer dump-autoload --optimize --no-dev --no-scripts
 
 # ---------- 2. Frontend build (needs vendor/ for ziggy-js) ----------
-FROM node:22-alpine AS assets
+FROM node:22-slim AS assets
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
