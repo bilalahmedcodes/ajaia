@@ -156,3 +156,25 @@
         @apply bg-background text-foreground;
     }
 }
+
+/* ---------- Document editor content ---------- */
+.doc-content {
+    @apply text-[15px] leading-7 text-neutral-900 outline-none dark:text-neutral-100;
+    min-height: 60vh;
+}
+.doc-content > * + * { @apply mt-3; }
+.doc-content h1 { @apply mt-6 text-3xl font-semibold tracking-tight; }
+.doc-content h2 { @apply mt-5 text-2xl font-semibold tracking-tight; }
+.doc-content h3 { @apply mt-4 text-xl font-semibold; }
+.doc-content ul { @apply list-disc pl-6; }
+.doc-content ol { @apply list-decimal pl-6; }
+.doc-content li > p { @apply my-0.5; }
+.doc-content blockquote { @apply border-l-4 border-neutral-300 pl-4 text-neutral-600 italic dark:border-neutral-600 dark:text-neutral-300; }
+.doc-content code { @apply rounded bg-neutral-100 px-1 py-0.5 font-mono text-[0.9em] dark:bg-neutral-800; }
+.doc-content pre { @apply overflow-x-auto rounded-md bg-neutral-100 p-3 dark:bg-neutral-800; }
+.doc-content pre code { @apply bg-transparent p-0; }
+.doc-content hr { @apply my-6 border-neutral-200 dark:border-neutral-700; }
+.doc-content p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    @apply pointer-events-none float-left h-0 text-neutral-400;
+}
