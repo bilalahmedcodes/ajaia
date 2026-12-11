@@ -2,6 +2,8 @@
 
 **Live app:** https://ajaia-fab08.containers.snapdeploy.app
 **Walkthrough video (3 min):** https://drive.google.com/file/d/16I8-VXQn5NQ2w5NrgtsBENhDJT46Md_Y/view?usp=sharing
+**Drive folder:** https://drive.google.com/drive/folders/1OaHFaUNM-a_2iygYJ1mVK634sQ-4rlkb?usp=sharing
+**Source code:** https://github.com/bilalahmedcodes/ajaia
 **Demo logins:** `alice@ajaia.test`, `bob@ajaia.test`, `carol@ajaia.test`. The password for all three is `password`.
 
 > **Hosting:** the production Docker image runs on SnapDeploy's free tier, with the database on Neon's free Postgres.
