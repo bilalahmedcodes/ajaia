@@ -1,9 +1,9 @@
-# Ajaia Docs â€” lightweight collaborative document editor
+# Ajaia Docs — lightweight collaborative document editor
 
 A small full-stack document editor: create, edit, format, import, and share documents with other users.
 
 **Live demo:** see [`SUBMISSION.md`](SUBMISSION.md) for the URL.
-**Stack:** Laravel 12 Â· Inertia.js Â· React 19 + TypeScript Â· Tiptap (ProseMirror) Â· Tailwind Â· MySQL (local) / Postgres (deployed) Â· PHPUnit.
+**Stack:** Laravel 12 · Inertia.js · React 19 + TypeScript · Tiptap (ProseMirror) · Tailwind · MySQL (local) / Postgres (deployed) · PHPUnit.
 
 ---
 
@@ -19,7 +19,7 @@ All seeded users have the password **`password`**.
 
 You can also register a new account from the login page.
 
-**Quick sharing test:** log in as Alice in one browser and as Bob in a private window. Share a doc from Alice â†’ it appears under **Shared with me** for Bob.
+**Quick sharing test:** log in as Alice in one browser and as Bob in a private window. Share a doc from Alice → it appears under **Shared with me** for Bob.
 
 ---
 
@@ -28,10 +28,10 @@ You can also register a new account from the login page.
 | Area | What works |
 |---|---|
 | Documents | Create, rename (click the title), delete (owner only), dashboard split into **My documents** / **Shared with me** |
-| Editing | Bold, italic, underline, strikethrough, H1â€“H3, bulleted & numbered lists, quotes, undo/redo, keyboard shortcuts |
-| Saving | Autosave ~0.8 s after you stop typing, `Ctrl/Cmd+S` to save now, "Savingâ€¦ / Saved / Not saved" indicator, warning before leaving with unsaved changes |
+| Editing | Bold, italic, underline, strikethrough, H1–H3, bulleted & numbered lists, quotes, undo/redo, keyboard shortcuts |
+| Saving | Autosave ~0.8 s after you stop typing, `Ctrl/Cmd+S` to save now, "Saving… / Saved / Not saved" indicator, warning before leaving with unsaved changes |
 | Conflicts | Optimistic locking: if someone else saved since you loaded the doc, your save is rejected and you're asked to reload, so no silent overwrites |
-| File import | **`.txt`, `.md`, `.docx` up to 2 MB** â†’ becomes a new editable document. For `.docx`, headings, bold/italic/underline and lists are kept. Images and tables are dropped. |
+| File import | **`.txt`, `.md`, `.docx` up to 2 MB** → becomes a new editable document. For `.docx`, headings, bold/italic/underline and lists are kept. Images and tables are dropped. |
 | Sharing | Owner shares by email as **Can edit** or **Can view**, changes roles, revokes access. Viewers get a read-only editor. Enforced server-side by a policy. |
 | Persistence | Documents (as sanitised HTML), sharing and users are stored in the database. Formatting survives reloads. |
 
@@ -41,7 +41,7 @@ Supported import types are also stated in the UI next to the **Import file** but
 
 ## Run locally
 
-### Option A â€” Laravel Herd / native PHP (what I developed with)
+### Option A — Laravel Herd / native PHP (what I developed with)
 
 Requirements: PHP 8.2+ (tested on 8.5), Composer, Node 20+, MySQL 8.
 
@@ -56,14 +56,14 @@ npm run build                   # or: npm run dev (hot reload)
 ```
 
 Then open the site:
-- **Herd:** `herd link ajaia` â†’ http://ajaia.test
-- **Otherwise:** `php artisan serve` â†’ http://127.0.0.1:8000
+- **Herd:** `herd link ajaia` → http://ajaia.test
+- **Otherwise:** `php artisan serve` → http://127.0.0.1:8000
 
-### Option B â€” Docker (no PHP/Node needed)
+### Option B — Docker (no PHP/Node needed)
 
 ```bash
 docker compose up --build
-# open http://localhost:8080  â€” log in as alice@ajaia.test / password
+# open http://localhost:8080  — log in as alice@ajaia.test / password
 ```
 
 This starts the app plus MySQL 8.4. Migrations and seeding run automatically on boot.
@@ -85,10 +85,10 @@ The tests use in-memory SQLite, so they need no database setup. The key suites:
 The repo includes a **Render Blueprint** ([`render.yaml`](render.yaml)) that provisions everything:
 
 1. Push this repo to GitHub.
-2. Render dashboard â†’ **New â†’ Blueprint** â†’ select the repo â†’ **Apply**.
+2. Render dashboard → **New → Blueprint** → select the repo → **Apply**.
 
 Render builds the [`Dockerfile`](Dockerfile) and creates a free Postgres database. It wires `DB_URL`, generates `APP_KEY` and uses Render's public URL. On every boot, [`docker/entrypoint.sh`](docker/entrypoint.sh) runs migrations and the idempotent demo seeder.
 
-> The free web service sleeps after ~15 minutes idle. The first request after that takes ~30â€“60 s to wake up.
+> The free web service sleeps after ~15 minutes idle. The first request after that takes ~30–60 s to wake up.
 
 See [`ARCHITECTURE.md`](ARCHITECTURE.md) for design decisions and [`AI_WORKFLOW.md`](AI_WORKFLOW.md) for how AI was used.
