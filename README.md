@@ -63,7 +63,8 @@ Then open the site:
 
 ```bash
 docker compose up --build
-# open http://localhost:8080  — log in as alice@ajaia.test / password
+# open http://ajaia.localhost  — log in as alice@ajaia.test / password
+# (port 80 busy, e.g. Herd running? prefix with: APP_PORT=8080 APP_URL=http://ajaia.localhost:8080)
 ```
 
 This starts the app plus MySQL 8.4. Migrations and seeding run automatically on boot.
