@@ -1,13 +1,16 @@
 #!/bin/sh
 set -e
 
-# Render (and most PaaS) tell us which port to bind via $PORT.
-sed -i "s/Listen 80$/Listen ${PORT:-10000}/" /etc/apache2/ports.conf
-sed -i "s/<VirtualHost \*:80>/<VirtualHost *:${PORT:-10000}>/" /etc/apache2/sites-available/000-default.conf
+# Apache reads ${PORT} from the environment (configured at build time).
+export PORT="${PORT:-10000}"
 
-# Render exposes the public URL; use it unless APP_URL was set explicitly.
+# Use the platform's public URL unless APP_URL was set explicitly.
 if [ -z "$APP_URL" ] && [ -n "$RENDER_EXTERNAL_URL" ]; then
     export APP_URL="$RENDER_EXTERNAL_URL"
+fi
+if [ -z "$APP_URL" ] && [ -n "$SPACE_HOST" ]; then
+    # Hugging Face Spaces
+    export APP_URL="https://$SPACE_HOST"
 fi
 
 # Platform-generated secrets are random strings, not Laravel's "base64:<32 bytes>"
@@ -30,7 +33,10 @@ fi
 php artisan config:cache
 php artisan route:cache
 php artisan view:cache
-chown -R www-data:www-data storage bootstrap/cache
+# Only possible (and only needed) when running as root.
+if [ "$(id -u)" = "0" ]; then
+    chown -R www-data:www-data storage bootstrap/cache
+fi
 
 # The database may still be starting (docker compose / cold boot): retry briefly.
 i=0
