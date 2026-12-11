@@ -1,12 +1,12 @@
 # Submission — Ajaia Docs
 
-**Live app:** https://brake-normal-funny-hit.trycloudflare.com
+**Live app:** https://ajaia-fab08.containers.snapdeploy.app
 **Walkthrough video:** see [`VIDEO_URL.txt`](VIDEO_URL.txt)
 **Demo logins:** `alice@ajaia.test`, `bob@ajaia.test`, `carol@ajaia.test`. The password for all three is `password`.
 
-> **How it's hosted:** the production Docker image (`docker compose`: app + MySQL 8.4) runs on my machine and is published through a free **Cloudflare quick tunnel**. Every free cloud host I tried needed a payment card (Render, Hugging Face Docker Spaces), had an expired trial (Railway), or only gave a 60-minute URL (Back4App).
-> - If the link doesn't load, the machine is off or the tunnel restarted, which gives it a new URL. Message me and I'll send the current one.
-> - You can run the same stack yourself in one command: `docker compose up -d --build` (see README → Docker).
+> **Hosting:** the production Docker image runs on SnapDeploy's free tier, with the database on Neon's free Postgres.
+> - The container sleeps after 15 minutes idle. **The first visit after that can take 60–90 s to wake up.** Please wait, or refresh once.
+> - You can also run the whole stack locally in one command: `docker compose up -d --build` (see README → Docker).
 
 ## What's included
 

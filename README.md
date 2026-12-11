@@ -97,15 +97,18 @@ The tests use in-memory SQLite, so they need no database setup. The key suites:
 
 ## Deployment
 
-**Live demo (current):** Docker Compose on my machine, published with a free **Cloudflare quick tunnel**. No account is needed.
+**Live demo:** https://ajaia-fab08.containers.snapdeploy.app
+
+- This Dockerfile runs on SnapDeploy's free tier, with the database on Neon's free Postgres. No card is needed for either.
+- Required env vars: `APP_KEY`, `APP_URL`, plus `DB_CONNECTION=pgsql` and the `DB_HOST`/`DB_PORT`/`DB_DATABASE`/`DB_USERNAME`/`DB_PASSWORD` set (or `DB_URL`).
+- Free containers sleep after 15 minutes idle. The first request after that takes about 60–90 s.
+
+**Alternative: Cloudflare quick tunnel** (publishes the local Docker Compose stack):
 
 ```bash
 docker compose --profile tunnel up -d --build
 docker compose logs tunnel | grep trycloudflare.com   # prints the public https URL
 ```
-
-- The tunnel URL changes whenever the `tunnel` container restarts.
-- Laravel trusts the proxy headers, so links, redirects and secure cookies all use the public `https` URL.
 
 **Any Docker host:** the [`Dockerfile`](Dockerfile) is host-agnostic.
 - It needs only two env vars: `APP_KEY` and `DB_URL` (Postgres or MySQL).
