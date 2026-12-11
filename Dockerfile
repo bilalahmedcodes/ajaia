@@ -32,9 +32,13 @@ RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-av
     && printf "upload_max_filesize=4M\npost_max_size=8M\nexpose_php=Off\nopcache.enable=1\nopcache.validate_timestamps=0\n" > "$PHP_INI_DIR/conf.d/app.ini" \
     # Bind to $PORT via Apache's env-var expansion (no runtime edits -> works as non-root)
     && sed -i 's/^Listen 80$/Listen ${PORT}/' /etc/apache2/ports.conf \
-    && sed -i 's/<VirtualHost \*:80>/<VirtualHost *:${PORT}>/' /etc/apache2/sites-available/000-default.conf \
-    # Some hosts (e.g. Hugging Face Spaces) run the container as an arbitrary non-root uid
-    && chmod -R a+rwX /var/run/apache2 /var/lock/apache2
+    && sed -i 's/<VirtualHost \*:80>/<VirtualHost *:${PORT}>/' /etc/apache2/sites-available/000-default.conf
+
+# Apache run/lock dirs live in /tmp: apache2-foreground creates them at start-up,
+# which works for root or any non-root uid, and on Kaniko builders that skip /var/run.
+ENV APACHE_RUN_DIR=/tmp/apache2/run \
+    APACHE_LOCK_DIR=/tmp/apache2/lock \
+    APACHE_PID_FILE=/tmp/apache2/run/apache2.pid
 
 WORKDIR /var/www/html
 COPY --chown=www-data:www-data . .
