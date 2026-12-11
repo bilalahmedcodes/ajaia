@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: pdo_sqlite, zip, mbstring, dom
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: npm ci --no-audit --no-fund
+      - run: npx tsc --noEmit
+      - run: npm run build
+      - run: cp .env.example .env && php artisan key:generate
+      - run: php artisan test
+
+  docker-smoke:
+    # Builds the exact image Render deploys and boots it against Postgres (as on Render).
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ajaia
+          POSTGRES_PASSWORD: ajaia
+          POSTGRES_DB: ajaia
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U ajaia" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t ajaia-docs .
+      - name: Run container
+        run: |
+          docker run -d --name app --network host \
+            -e PORT=10000 -e APP_ENV=production -e APP_DEBUG=false \
+            -e APP_KEY=ci-random-secret-not-base64 -e APP_URL=http://127.0.0.1:10000 \
+            -e LOG_CHANNEL=stderr -e SESSION_DRIVER=database -e CACHE_STORE=database \
+            -e DB_CONNECTION=pgsql -e DB_URL=postgresql://ajaia:ajaia@127.0.0.1:5432/ajaia \
+            ajaia-docs
+      - name: Smoke test
+        run: |
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:10000/up >/dev/null; then break; fi
+            sleep 3
+          done
+          curl -fsS http://127.0.0.1:10000/up
+          curl -fsS http://127.0.0.1:10000/login | grep -q 'data-page'
+          # login as a seeded user and load the dashboard
+          J=$(mktemp)
+          curl -fsS -c $J -b $J http://127.0.0.1:10000/login -o /dev/null
+          TOKEN=$(grep XSRF-TOKEN $J | awk '{print $7}' | python3 -c 'import sys,urllib.parse;print(urllib.parse.unquote(sys.stdin.read().strip()))')
+          curl -fsS -c $J -b $J -X POST http://127.0.0.1:10000/login \
+            -H "X-XSRF-TOKEN: $TOKEN" -H 'Content-Type: application/json' \
+            -d '{"email":"alice@ajaia.test","password":"password"}' -o /dev/null
+          curl -fsS -b $J http://127.0.0.1:10000/documents | grep -q 'Welcome to Ajaia Docs'
+          echo "Smoke test passed"
+      - name: Container logs
+        if: always()
+        run: docker logs app
