@@ -40,11 +40,17 @@ export function RichTextEditor({ content, editable, onChange }: RichTextEditorPr
         editorProps: {
             attributes: { class: 'doc-content', 'aria-label': 'Document body' },
         },
-        onUpdate: ({ editor }) => onChange?.(editor.getHTML()),
+        // Only real user edits count. Tiptap also emits "update" for non-content
+        // events (e.g. setEditable), which previously triggered a spurious save on
+        // page load — bumping the version and 403-ing for viewers.
+        onUpdate: ({ editor, transaction }) => {
+            if (!editor.isEditable || !transaction.docChanged) return;
+            onChange?.(editor.getHTML());
+        },
     });
 
     useEffect(() => {
-        editor?.setEditable(editable);
+        editor?.setEditable(editable, false); // false = don't emit an update event
     }, [editor, editable]);
 
     return (

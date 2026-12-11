@@ -43,7 +43,7 @@ class DocumentShareController extends Controller
     public function destroy(Document $document, DocumentShare $share): RedirectResponse
     {
         $this->authorize('share', $document);
-        abort_unless($share->document_id === $document->id, 404);
+        abort_unless((int) $share->document_id === (int) $document->id, 404);
 
         $share->delete();
 

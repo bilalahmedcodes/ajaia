@@ -1,5 +1,13 @@
-# Render Blueprint: New > Blueprint > pick this repo.
-# Secrets marked `sync: false` are entered in the Render dashboard.
+# Render Blueprint — one click provisions everything:
+#   Render dashboard > New > Blueprint > select this repo > Apply
+# Creates a free Docker web service + a free Postgres database and wires them together.
+# No secrets need to be entered by hand.
+databases:
+  - name: ajaia-db
+    plan: free
+    databaseName: ajaia
+    user: ajaia
+
 services:
   - type: web
     name: ajaia-docs
@@ -14,9 +22,7 @@ services:
       - key: APP_DEBUG
         value: "false"
       - key: APP_KEY
-        sync: false          # php artisan key:generate --show
-      - key: APP_URL
-        sync: false          # https://<service>.onrender.com
+        generateValue: true # entrypoint normalises it to Laravel's base64: format
       - key: LOG_CHANNEL
         value: stderr
       - key: SESSION_DRIVER
@@ -26,18 +32,10 @@ services:
       - key: CACHE_STORE
         value: database
       - key: DB_CONNECTION
-        value: mysql
-      - key: DB_HOST
-        sync: false
-      - key: DB_PORT
-        sync: false
-      - key: DB_DATABASE
-        sync: false
-      - key: DB_USERNAME
-        sync: false
-      - key: DB_PASSWORD
-        sync: false
-      - key: MYSQL_CA_PEM
-        sync: false          # contents of the provider's ca.pem
+        value: pgsql
+      - key: DB_URL
+        fromDatabase:
+          name: ajaia-db
+          property: connectionString
       - key: SEED_DEMO_DATA
         value: "true"

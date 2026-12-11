@@ -31,7 +31,7 @@ class Document extends Model
 
     public function isOwnedBy(User $user): bool
     {
-        return $this->owner_id === $user->id;
+        return (int) $this->owner_id === (int) $user->id;
     }
 
     /** The role $user has through a share, or null if not shared with them. */
